@@ -3,7 +3,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -std=c11
 LDLIBS = -lncurses -ltinfo
 
-OBJS = main.o home.o templates_configurator.o choice.o lists_win/VLESS_temp.o
+OBJS = init.o home.o templates_configurator.o choice.o lists_win/VLESS_temp.o
 
 TARGET = traxy
 
