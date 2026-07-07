@@ -1,18 +1,20 @@
-CC = gcc 
-CFLAGS =  -lncurses -ltinfo
+CC = gcc
+
+CFLAGS = -Wall -Wextra -std=c11
+LDLIBS = -lncurses -ltinfo
+
+OBJS = main.o home.o templates_configurator.o choice.o lists_win/VLESS_temp.o
 
 TARGET = traxy
 
 all: $(TARGET)
 
-$(TARGET): main.o window.o
-	$(CC) main.o window.o -o $(TARGET) $(CFLAGS)
+$(TARGET): $(OBJS)
+	$(CC) $(OBJS) -o $(TARGET) $(LDLIBS)
 
-main.o: main.c window.h
-	$(CC) $(CFLAGS) -c main.c
-
-window.o: window.c window.h
-	$(CC) $(CFLAGS) -c window.c
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f *.o $(TARGET)
+	rm -f lists_win/*.o

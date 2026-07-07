@@ -1,6 +1,7 @@
-#include "window.h"
+#include "home.h"
 
 int main(void) {
-    start_win();
+    App app;
+    start_win(&app);
     return 0;
 }
